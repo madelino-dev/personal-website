@@ -93,8 +93,12 @@ main.wrap { padding-top: 2.75rem; padding-bottom: 4rem; }
   font: inherit; font-size: .8rem; color: var(--accent); background: var(--accent-soft);
   border: 0; border-radius: 999px; padding: .35rem .8rem; cursor: pointer;
 }
-.paper-group { margin-top: 2.25rem; }
-.paper-group > h2 { font-size: 1.5rem; margin: 0 0 .25rem; }
+.paper-group { margin-top: 4.5rem; }
+.paper-group:first-of-type { margin-top: 2rem; }
+.paper-group > h2 {
+  font-size: 1.75rem; margin: 0 0 .5rem; padding: 0 0 .7rem;
+  border-bottom: 2px solid var(--accent); color: var(--accent);
+}
 
 .paper { padding: 1.35rem 0 1.3rem; border-bottom: 1px solid var(--rule-soft); }
 .paper:last-child { border-bottom: 0; }

@@ -20,7 +20,7 @@ address: "100 Fuqua Drive, Durham, NC 27708"
 
 # Optional headshot: put a square image in the assets folder
 # (for example assets/photo.jpg) and write its file name here.
-photo: ""
+photo: "assets/photo.jpg"
 
 # Links shown on the home page and in the menu. "cv" can be a file in
 # the assets folder (for example assets/cv.pdf) or a full web address.

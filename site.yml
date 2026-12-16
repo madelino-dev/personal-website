@@ -1,0 +1,32 @@
+# ------------------------------------------------------------------
+# Site settings. Edit the text below; everything else is automatic.
+# ------------------------------------------------------------------
+
+# The public address of the site. GitHub fills this in automatically
+# when it builds the site, so you only need to change it if you use
+# a custom domain (for example https://manueladelino.com).
+url: "https://YOUR-GITHUB-USERNAME.github.io"
+
+name: "Manuel Adelino"
+position:
+  - "Carey Family Distinguished Professor of Business Administration"
+  - "Senior Associate Dean for Faculty"
+affiliation: "Fuqua School of Business, Duke University"
+other_affiliations:
+  - "Research Associate, NBER"
+  - "Research Affiliate, CEPR"
+email: "manuel.adelino@duke.edu"
+address: "100 Fuqua Drive, Durham, NC 27708"
+
+# Optional headshot: put a square image in the assets folder
+# (for example assets/photo.jpg) and write its file name here.
+photo: ""
+
+# Links shown on the home page and in the menu. "cv" can be a file in
+# the assets folder (for example assets/cv.pdf) or a full web address.
+cv: "https://go.fuqua.duke.edu/fw/cms/FuquaWorld/Documents/Vita/mna11.pdf"
+links:
+  - name: "Fuqua faculty page"
+    url: "https://www.fuqua.duke.edu/faculty/manuel-adelino"
+  - name: "NBER"
+    url: "https://www.nber.org/people/manuel_adelino"

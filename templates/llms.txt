@@ -1,0 +1,25 @@
+# {{ site.name }}
+
+> {{ site.position | join(", ") }}, {{ site.affiliation }}. {{ site.other_affiliations | join(". ") }}.
+
+This file lists every paper on this site with its abstract. Papers with a PDF hosted here also have a plain-text full version (".txt"). Everything in one file: {{ site.url }}/llms-full.txt
+
+- Contact: {{ site.email }}
+{% if site.cv_url %}- CV: {{ site.cv_url if site.cv_url.startswith('http') else site.url ~ site.cv_url[site.base|length:] }}
+{% endif %}
+{% for g in groups %}
+
+## {{ g.title }}
+{% for p in g.papers %}
+
+- [{{ p.title }}]({{ p.page_url }}): {{ p.authors | join(", ") }}. {% if p.category == 'publication' and p.journal %}{{ p.journal }}, {{ p.venue_detail }}.{% else %}Working paper{% if p.venue_detail %}, {{ p.venue_detail }}{% endif %}{% if p.status %} ({{ p.status }}){% endif %}.{% endif %}{% if p.doi %} DOI: {{ p.doi }}.{% endif %}{% if p.nber %} NBER WP {{ p.nber }}.{% endif %}{% if p.previous_titles %} Also circulated as: {{ p.previous_titles | join("; ") }}.{% endif %}
+
+{% if p.fulltext_abs %}  Full text: {{ p.fulltext_abs }}{% if p.pdf_abs %} · PDF: {{ p.pdf_abs }}{% endif %}
+
+{% elif p.pdf_abs %}  PDF: {{ p.pdf_abs }}
+
+{% endif %}
+{% if p.abstract_text %}  Abstract: {{ p.abstract_text }}
+{% endif %}
+{% endfor %}
+{% endfor %}

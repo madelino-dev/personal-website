@@ -1,0 +1,38 @@
+# {{ site.name }}: complete research texts
+
+> Every paper by {{ site.name }} ({{ site.affiliation }}) on this site, with metadata, abstract, and full text where a PDF is hosted here. Generated automatically from {{ site.url }}/ on {{ site.built.isoformat() }}.
+{% for g in groups %}
+{% for p in g.papers %}
+
+==============================================================================
+TITLE: {{ p.title }}
+AUTHORS: {{ p.authors | join(", ") }}
+TYPE: {{ g.title[:-1] if g.title.endswith('s') else g.title }}
+{% if p.category == 'publication' and p.journal %}JOURNAL: {{ p.journal }}, {{ p.venue_detail }}
+{% else %}DATE: {{ p.venue_detail or p.year }}{% if p.status %} ({{ p.status }}){% endif %}
+
+{% endif %}
+{% if p.doi %}DOI: {{ p.doi }}
+{% endif %}
+{% if p.nber %}NBER WORKING PAPER: {{ p.nber }}
+{% endif %}
+{% if p.previous_titles %}ALSO CIRCULATED AS: {{ p.previous_titles | join("; ") }}
+{% endif %}
+WEB PAGE: {{ p.page_url }}
+{% if p.pdf_abs %}PDF: {{ p.pdf_abs }}
+{% endif %}
+CITATION: {{ p.citation }}
+==============================================================================
+
+{% if p.abstract_text %}ABSTRACT
+
+{{ p.abstract_text }}
+
+{% endif %}
+{% if p.fulltext %}FULL TEXT (extracted from the PDF)
+
+{{ p.fulltext | join("\n\n") }}
+
+{% endif %}
+{% endfor %}
+{% endfor %}

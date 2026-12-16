@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block jsonld %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": site.name,
+  "jobTitle": site.position,
+  "email": "mailto:" ~ site.email,
+  "url": site.url ~ "/",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": site.affiliation},
+  "sameAs": site.links | map(attribute="url") | list
+} | tojson(indent=2) }}
+</script>
+{% endblock %}
+{% block content %}
+<section class="intro{% if site.photo_url %} has-photo{% endif %}">
+  {% if site.photo_url %}<img class="photo" src="{{ site.photo_url }}" alt="Portrait of {{ site.name }}" width="168" height="168">{% endif %}
+  <div>
+    <h1>{{ site.name }}</h1>
+    <p class="position">{% for line in site.position %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+    <p class="affiliation">{{ site.affiliation }}{% for a in site.other_affiliations %} · {{ a }}{% endfor %}</p>
+    <p class="actions">
+      <a class="button button-primary" href="{{ site.base }}/research/">Research</a>
+      {% if site.cv_url %}<a class="button" href="{{ site.cv_url }}">CV (PDF)</a>{% endif %}
+    </p>
+    <ul class="contact">
+      <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      {% for l in site.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% endblock %}

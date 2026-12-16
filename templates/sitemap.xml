@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ site.url }}/</loc><lastmod>{{ site.built.isoformat() }}</lastmod></url>
+  <url><loc>{{ site.url }}/research/</loc><lastmod>{{ site.built.isoformat() }}</lastmod></url>
+{% for p in papers %}
+{% if p.has_local_pdf %}
+  <url><loc>{{ p.pdf_abs }}</loc></url>
+{% endif %}
+{% if p.fulltext_abs %}
+  <url><loc>{{ p.fulltext_abs }}</loc></url>
+{% endif %}
+{% endfor %}
+  <url><loc>{{ site.url }}/llms.txt</loc></url>
+  <url><loc>{{ site.url }}/llms-full.txt</loc></url>
+</urlset>

@@ -1,0 +1,5 @@
+# Search engines and AI crawlers are welcome to read and index everything here.
+User-agent: *
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml

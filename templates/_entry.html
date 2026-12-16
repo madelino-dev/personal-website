@@ -1,0 +1,19 @@
+{# One paper in the list. Expects `p`. #}
+<article class="paper" id="{{ p.slug }}">
+  <h3 class="paper-title">{% if p.pdf_path %}<a href="{{ p.pdf_path }}">{{ p.title }}</a>{% elif p.published_link %}<a href="{{ p.published_link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+  {% if p.coauthors %}<p class="paper-authors">with {{ p.coauthors_text }}</p>{% endif %}
+  <p class="paper-venue">
+    {% if p.category == 'publication' and p.journal %}<cite>{{ p.journal }}</cite>{% if p.venue_detail %}, {{ p.venue_detail }}{% endif %}
+    {% else %}{% if p.venue_detail %}{{ p.venue_detail }}{% endif %}{% if p.status %}<span class="status">{{ p.status }}</span>{% endif %}
+    {% endif %}
+  </p>
+  {% if p.awards %}<p class="paper-awards">{% for a in p.awards %}<span class="award">{{ a }}</span>{% endfor %}</p>{% endif %}
+  {% if p.previous_titles %}<p class="also">Also circulated as “{{ p.previous_titles | join("”; “") }}”</p>{% endif %}
+  {% include "_links.html" %}
+  {% if p.abstract_html %}
+  <details class="abstract">
+    <summary>Abstract</summary>
+    <div class="abstract-body">{{ p.abstract_html | safe }}</div>
+  </details>
+  {% endif %}
+</article>

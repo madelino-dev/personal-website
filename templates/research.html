@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Research · {{ site.name }}{% endblock %}
+{% block description %}Working papers and publications by {{ site.name }} ({{ site.affiliation }}), with abstracts and PDFs.{% endblock %}
+{% block canonical %}{{ site.url }}/research/{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Research by " ~ site.name,
+  "url": site.url ~ "/research/",
+  "author": {"@type": "Person", "name": site.name},
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": papers | map(attribute="jsonld") | list
+  }
+} | tojson(indent=2) }}
+</script>
+{% endblock %}
+{% block content %}
+<h1 class="page-title">Research</h1>
+
+<div class="toolbar">
+  <nav class="jump" aria-label="Sections">
+    {% for g in groups %}<a href="#{{ g.id }}">{{ g.title }} <span class="count">{{ g.papers | length }}</span></a>{% endfor %}
+  </nav>
+  <button type="button" class="toggle-abstracts" aria-pressed="false">Show all abstracts</button>
+</div>
+
+{% for g in groups %}
+<section class="paper-group" id="{{ g.id }}">
+  <h2>{{ g.title }}</h2>
+  {% for p in g.papers %}{% include "_entry.html" %}{% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{# Link pills for a paper. Expects `p`. #}
+<ul class="paper-links">
+  {% if p.pdf_path %}<li><a class="pill pill-primary" href="{{ p.pdf_path }}">PDF</a></li>{% endif %}
+  {% if p.published_link %}<li><a class="pill" href="{{ p.published_link }}">Published version</a></li>{% endif %}
+  {% if p.nber_url %}<li><a class="pill" href="{{ p.nber_url }}">NBER WP {{ p.nber }}</a></li>{% endif %}
+  {% if p.ssrn_url %}<li><a class="pill" href="{{ p.ssrn_url }}">SSRN</a></li>{% endif %}
+  {% if p.appendix_path %}<li><a class="pill" href="{{ p.appendix_path }}">Appendix</a></li>{% endif %}
+  {% if p.data_url %}<li><a class="pill" href="{{ p.data_url }}">Data</a></li>{% endif %}
+  {% if p.code_url %}<li><a class="pill" href="{{ p.code_url }}">Code</a></li>{% endif %}
+  {% if p.slides_url %}<li><a class="pill" href="{{ p.slides_url }}">Slides</a></li>{% endif %}
+  {% for x in p.press or [] %}<li><a class="pill pill-quiet" href="{{ x.url }}">{{ x.name }}</a></li>{% endfor %}
+</ul>
